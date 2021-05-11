@@ -121,6 +121,11 @@ if [ "$(getprop persist.vendor.usb.config)" == "" -a "$(getprop ro.build.type)" 
       fi
 fi
 
+inproductionflag=`getprop ro.boot.inproductionflag`
+if [ "$inproductionflag" == "true" ];then
+    setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
+fi
+
 # This check is needed for GKI 1.0 targets where QDSS is not available
 if [ "$(getprop persist.vendor.usb.config)" == "diag,serial_cdev,rmnet,dpl,qdss,adb" -a \
      ! -d /config/usb_gadget/g1/functions/qdss.qdss ]; then
