@@ -44,7 +44,7 @@ esoc_name=`cat /sys/bus/esoc/devices/esoc0/esoc_name 2> /dev/null`
 target=`getprop ro.board.platform`
 
 #+FP5-283, enable diag for user+root device, liquan.zhou.t2m, 20230215.
-if [ "$(getprop ro.boot.oemdebugflag)" == "true" -o "$(ro.boot.inproductionflag)" == "true" ]; then
+if [ "$(getprop ro.boot.oemdebugflag)" == "true" -o "$(getprop ro.boot.inproductionflag)" == "true" ]; then
     if [ "$(getprop persist.vendor.usb.config)" == "" -a "$(getprop ro.build.type)" == "user" ]; then
 	    if [ "$(getprop ro.baseband)" = "apq" ]; then
 		    setprop persist.vendor.usb.config diag,adb
