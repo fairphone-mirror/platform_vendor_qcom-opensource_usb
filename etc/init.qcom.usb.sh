@@ -45,11 +45,11 @@ target=`getprop ro.board.platform`
 
 #+FP5-283, enable diag for user+root device, liquan.zhou.t2m, 20230215.
 if [ "$(getprop ro.boot.oemdebugflag)" == "true" -o "$(getprop ro.boot.inproductionflag)" == "true" ]; then
-    if [ "$(getprop persist.vendor.usb.config)" == "" -a "$(getprop ro.build.type)" == "user" ]; then
+    if [ "$(getprop ro.build.type)" == "user" ] ; then
 	    if [ "$(getprop ro.baseband)" = "apq" ]; then
-		    setprop persist.vendor.usb.config diag,adb
+		    setprop persist.sys.usb.config diag,adb
 	    else
-		    setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
+		    setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
 	    fi
     fi
 fi
