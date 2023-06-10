@@ -133,7 +133,7 @@ fi
 
 inproductionflag=`getprop ro.boot.inproductionflag`
 if [ "$inproductionflag" == "true" ];then
-    setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
+    setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
 fi
 
 # This check is needed for GKI 1.0 targets where QDSS is not available
