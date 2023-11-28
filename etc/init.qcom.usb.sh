@@ -49,7 +49,9 @@ if [ "$(getprop ro.boot.oemdebugflag)" == "true" -o "$(getprop ro.boot.inproduct
 	    if [ "$(getprop ro.baseband)" = "apq" ]; then
 		    setprop persist.sys.usb.config diag,adb
 	    else
-		    setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
+		    # modify by shaopan.tang 2023-11-28 FP5U-38 remove rmmet as it will block cetificate test or data call service
+		    # please use hidden code *#*#2325#*#* to enable rmnet
+		    setprop persist.sys.usb.config diag,serial_cdev,serial_cdev_nmea,adb
 	    fi
     fi
 fi
@@ -127,7 +129,9 @@ if [ "$(getprop persist.vendor.usb.config)" == "" -a "$(getprop ro.build.type)" 
 			  setprop persist.vendor.usb.config adb
 		      ;;
 	              "sm6150" | "trinket" | "lito" | "atoll" | "bengal" | "lahaina" | "holi")
-			  setprop persist.vendor.usb.config diag,serial_cdev,rmnet,dpl,qdss,adb
+		          # modify by shaopan.tang 2023-11-28 FP5U-38 remove rmmet as it will block cetificate test or data call service
+			  # please use hidden code *#*#2325#*#* to enable rmnet
+			  setprop persist.vendor.usb.config diag,serial_cdev,serial_cdev_nmea,adb
 		      ;;
 	              "monaco")
 		          setprop persist.vendor.usb.config diag,qdss,rmnet,adb
