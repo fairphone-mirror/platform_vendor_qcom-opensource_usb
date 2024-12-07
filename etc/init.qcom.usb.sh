@@ -47,6 +47,16 @@ esoc_name=`cat /sys/bus/esoc/devices/esoc0/esoc_name 2> /dev/null`
 
 target=`getprop ro.board.platform`
 
+if [ "$(getprop ro.boot.oemdebugflag)" == "true" -o "$(getprop ro.boot.inproductionflag)" == "true" ]; then
+  if [ "$(getprop ro.build.type)" == "user" ] ; then
+    if [ "$(getprop ro.baseband)" = "apq" ]; then
+      setprop persist.sys.usb.config diag,adb
+    else
+      setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
+    fi
+  fi
+fi
+
 #
 # Override USB default composition
 #
@@ -114,7 +124,9 @@ if [ "$(getprop ro.build.type)" != "user" ]; then
 		      ;;
 	              "msmnile" | "sm6150" | "trinket" | "lito" | "atoll" | "bengal" | "lahaina" | "holi" | \
 				  "taro" | "kalama" | "pineapple" | "blair" | "pitti" | "volcano")
-			  setprop persist.vendor.usb.config diag,serial_cdev,rmnet,dpl,qdss,adb
+			  # Use 9091 usb config default.
+			  #setprop persist.vendor.usb.config diag,serial_cdev,rmnet,dpl,qdss,adb
+			  setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
 		      ;;
 		      "gen4")
 			  setprop persist.vendor.usb.config adb
