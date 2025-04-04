@@ -52,7 +52,7 @@ if [ "$(getprop ro.boot.oemdebugflag)" == "true" -o "$(getprop ro.boot.inproduct
     if [ "$(getprop ro.baseband)" = "apq" ]; then
       setprop persist.sys.usb.config diag,adb
     else
-      setprop persist.sys.usb.config diag,serial_cdev,rmnet,adb
+      setprop persist.sys.usb.config diag,serial_cdev,serial_cdev_nmea,adb
     fi
   fi
 fi
@@ -124,9 +124,8 @@ if [ "$(getprop ro.build.type)" != "user" ]; then
 		      ;;
 	              "msmnile" | "sm6150" | "trinket" | "lito" | "atoll" | "bengal" | "lahaina" | "holi" | \
 				  "taro" | "kalama" | "pineapple" | "blair" | "pitti" | "volcano")
-			  # Use 9091 usb config default.
 			  #setprop persist.vendor.usb.config diag,serial_cdev,rmnet,dpl,qdss,adb
-			  setprop persist.vendor.usb.config diag,serial_cdev,rmnet,adb
+			  setprop persist.vendor.usb.config diag,serial_cdev,serial_cdev_nmea,adb
 		      ;;
 		      "gen4")
 			  setprop persist.vendor.usb.config adb
