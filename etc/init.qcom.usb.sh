@@ -182,7 +182,7 @@ if [ -d /config/usb_gadget ]; then
 		msm_serial_hex=`printf _SN:%08X $msm_serial`
 	fi
 
-	setprop vendor.usb.product_string "Fairphone 6"
+	setprop vendor.usb.product_string "The Fairphone (Gen.6)"
 
 	# ADB requires valid iSerialNumber; if ro.serialno is missing, use dummy
 	serialnumber=`cat /config/usb_gadget/g1/strings/0x409/serialnumber 2> /dev/null`
